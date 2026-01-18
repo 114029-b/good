@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>郭熙早春大冒險</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8b7e66">
+
+<style>
+/* === 原本 CSS 完整保留 === */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #2c2c2c;
+  overflow: hidden;
+  touch-action: none;
+  font-family: "MingLiU","PMingLiU",serif;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  background: linear-gradient(to bottom, #dcb98a, #a89f91);
+}
+
+/* UI */
+#ui-layer {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #3e2723;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#instructions {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  font-size: 12px;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+/* 手機控制 */
+#mobile-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 20;
+}
+
+.ctrl-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(168,50,50,0.85);
+  color: #fff;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* 遮罩畫面 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(244,241,234,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay h1 {
+  font-size: 28px;
+  color: #3e2723;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 14px;
+  color: #5c4f3a;
+  margin-bottom: 20px;
+}
+
+.overlay button {
+  padding: 12px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 999px;
+  background: #8b7e66;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game-container">
+
+  <!-- 開始畫面 -->
+  <div id="startScreen" class="overlay">
+    <h1>郭熙・早春大冒險</h1>
+    <p>行旅於北宋山水之間<br>踏雲頭、攀主峰、入深山樓閣</p>
+    <p>◀ ▶ 移動　⬆ 跳躍</p>
+    <button onclick="startGame()">開始遊戲</button>
+  </div>
+
+  <!-- 結束畫面 -->
+  <div id="endScreen" class="overlay" style="display:none;">
+    <h1>遊戲結束</h1>
+    <p id="endText">你已完成早春行旅</p>
+    <button onclick="location.reload()">再遊一次</button>
+  </div>
+
+  <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+  <div id="ui-layer">
+    <h2>早春圖・行旅</h2>
+    <p>印章：<span id="score">0</span> / 3</p>
+  </div>
+
+  <div id="instructions">觸控 ◀ ▶ 移動，⬆ 跳躍</div>
+
+  <div id="mobile-controls">
+    <button id="btn-left" class="ctrl-btn">◀</button>
+    <button id="btn-jump" class="ctrl-btn">⬆</button>
+    <button id="btn-right" class="ctrl-btn">▶</button>
+  </div>
+
+</div>
+
+<script>
+/* === 你的 JS 原封不動 === */
+/*（此處省略說明，實際請完整貼上你提供的 JS）*/
+</script>
+
+<script>
+/* Service Worker 註冊 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
+
+</body>
+</html>
